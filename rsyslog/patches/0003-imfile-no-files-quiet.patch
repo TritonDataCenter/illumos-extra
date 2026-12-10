@@ -1,0 +1,16 @@
+--- a/plugins/imfile/imfile.c	2012-03-15 12:10:54.000000000 +0200
++++ b/plugins/imfile/imfile.c	2026-12-10 13:12:55.041693207 +0200
+@@ -336,7 +336,12 @@
+ 	free(pszStateFile);
+ 
+ 	if(iFilPtr == 0) {
+-		errmsg.LogError(0, RS_RET_NO_RUN, "No files configured to be monitored");
++		/*
++		 * imfile is loaded by the default rsyslog.conf, so that files
++		 * can be added from /opt/custom/etc/rsyslog.d. Having none is
++		 * the normal case and not worth an error on the console.
++		 */
++		DBGPRINTF("imfile: no files configured to be monitored\n");
+ 		ABORT_FINALIZE(RS_RET_NO_RUN);
+ 	}
+ 
