@@ -25,7 +25,7 @@
 # Copyright 2026 Edgecast Cloud LLC.
 #
 
-VER =	vim-9.2
+VER =	vim-9.2.1602
 
 include ../Makefile.defs
 
@@ -43,9 +43,6 @@ AUTOCONF_OPTS += \
 	--disable-nls \
 	--with-features=huge \
 	--without-x
-
-TARBALL =		vim-9.2.tar.bz2
-TARBALL_COMPRESS =	-j
 
 include ../Makefile.targ
 include ../Makefile.targ.autoconf
