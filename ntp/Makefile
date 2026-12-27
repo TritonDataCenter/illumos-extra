@@ -20,9 +20,10 @@
 #
 # Copyright (c) 2009, 2010, Oracle and/or its affiliates. All rights reserved.
 # Copyright 2019 Joyent, Inc.
+# Copyright 2026 Edgecast Cloud LLC.
 #
 
-VER =	ntp-4.2.8p15
+VER =	ntp-4.2.8p18
 
 include ../Makefile.defs
 
@@ -49,6 +50,13 @@ AUTOCONF_OPTS += \
 	--without-sntp \
 	--enable-local-libevent \
 	--disable-getifaddrs
+
+#
+# The configure test for a local syscall() declaration does not include
+# <sys/syscall.h>, where illumos declares it as returning long.
+#
+AUTOCONF_OPTS += \
+	ntp_cv_decl_syscall=no
 
 CFLAGS += \
 	-O2 -gdwarf-2 \
