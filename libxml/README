@@ -6,7 +6,7 @@ We're pulling the .tar.gz file from the appropriate release, and running a
 full `autoreconf -fi` on it. This matches what other illumos distros do, and
 even in the strap build it works.
 
-Because we're pulling it from their gitlab, we're using their git tag v2.13.8
+Because we're pulling it from their gitlab, we're using their git tag v2.13.9
 in VER.  The official releases have autoconf already run, and decompress
 bigger than the source-only tarfiles we pull from the above site.
 
