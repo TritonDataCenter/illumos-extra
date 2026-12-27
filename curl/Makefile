@@ -23,7 +23,7 @@
 # Copyright 2026 Edgecast Cloud LLC.
 #
 
-VER =	curl-8.22.0
+VER =	curl-8.24.0
 
 include ../Makefile.defs
 
