@@ -22,7 +22,7 @@
 # Copyright 2023 MNX Cloud, Inc.
 #
 
-VER =	openldap-2.5.14
+VER =	openldap-2.5.20
 
 include ../Makefile.defs
 
