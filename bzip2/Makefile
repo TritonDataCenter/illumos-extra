@@ -22,7 +22,7 @@
 # Copyright (c) 2012, Joyent Inc.  All rights reserved.
 #
 
-BVER =	bzip2-1.0.6
+BVER =	bzip2-1.0.8
 VER = $(BVER)$(STRAP)
 
 include ../Makefile.defs
