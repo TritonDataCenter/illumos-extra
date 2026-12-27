@@ -1,17 +1,6 @@
 diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
 --- a/lib/ipmi_fru.c	2016-08-28 08:21:55.000000000 +0000
 +++ b/lib/ipmi_fru.c	2024-11-02 11:50:12.131861887 +0000
-@@ -66,6 +66,10 @@
- ipmi_intf_set_max_request_data_size(struct ipmi_intf * intf, uint16_t size);
- void
- ipmi_intf_set_max_response_data_size(struct ipmi_intf * intf, uint16_t size);
-+uint16_t
-+ipmi_intf_get_max_response_data_size(struct ipmi_intf * intf);
-+uint16_t
-+ipmi_intf_get_max_request_data_size(struct ipmi_intf * intf);
- 
- extern int verbose;
- 
 @@ -88,9 +92,6 @@
  											struct fru_info fru, struct fru_header header,
  											uint8_t f_type, uint8_t f_index, char *f_string);
@@ -22,7 +11,7 @@ diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
  int
  read_fru_area(struct ipmi_intf * intf, struct fru_info *fru, uint8_t id,
  			uint32_t offset, uint32_t length, uint8_t *frubuf);
-@@ -822,67 +823,6 @@
+@@ -900,66 +897,6 @@ read_fru_area_section(struct ipmi_intf * intf, struct fru_info *fru, uint8_t id,
  }
  
  
@@ -38,7 +27,7 @@ diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
 -	i = last_off = offset;
 -
 -	fru_data = malloc(fru->size + 1);
--	if (fru_data == NULL) {
+-	if (!fru_data) {
 -		lprintf(LOG_ERR, " Out of memory!");
 -		return;
 -	}
@@ -82,40 +71,39 @@ diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
 -
 -	lprintf(LOG_DEBUG ,"Multi-Record area ends at: %i (%xh)",i,i);
 -
--	free(fru_data);
--	fru_data = NULL;
+-	free_n(&fru_data);
 -}
 -
 -
  /* fru_area_print_chassis  -  Print FRU Chassis Area
  *
  * @intf:   ipmi interface
-@@ -959,7 +899,7 @@
+@@ -1033,7 +970,7 @@ fru_area_print_chassis(struct ipmi_intf * intf, struct fru_info * fru,
+ 
  	/* read any extra fields */
- 	while ((fru_data[i] != 0xc1) && (i < fru_len))
- 	{
+ 	while ((i < fru_len) && (fru_data[i] != FRU_END_OF_FIELDS)) {
 -		int j = i;
 +		uint32_t j = i;
  		fru_area = get_fru_area_str(fru_data, &i);
- 		if (fru_area != NULL) {
+ 		if (fru_area) {
  			if (strlen(fru_area) > 0) {
-@@ -1085,7 +1025,7 @@
+@@ -1146,7 +1083,7 @@ fru_area_print_board(struct ipmi_intf * intf, struct fru_info * fru,
+ 
  	/* read any extra fields */
- 	while ((fru_data[i] != 0xc1) && (i < fru_len))
- 	{
+ 	while ((i < fru_len) && (fru_data[i] != FRU_END_OF_FIELDS)) {
 -		int j = i;
 +		uint32_t j = i;
  		fru_area = get_fru_area_str(fru_data, &i);
- 		if (fru_area != NULL) {
+ 		if (fru_area) {
  			if (strlen(fru_area) > 0) {
-@@ -1220,7 +1160,7 @@
+@@ -1268,7 +1205,7 @@ fru_area_print_product(struct ipmi_intf * intf, struct fru_info * fru,
+ 
  	/* read any extra fields */
- 	while ((fru_data[i] != 0xc1) && (i < fru_len))
- 	{
+ 	while ((i < fru_len) && (fru_data[i] != FRU_END_OF_FIELDS)) {
 -		int j = i;
 +		uint32_t j = i;
  		fru_area = get_fru_area_str(fru_data, &i);
- 		if (fru_area != NULL) {
+ 		if (fru_area) {
  			if (strlen(fru_area) > 0) {
 @@ -1453,7 +1393,7 @@
  	}
@@ -126,16 +114,6 @@ diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
  		unsigned int *holder;
  
  		holder = malloc(len);
-@@ -1582,6 +1522,9 @@
- 	int offset = start;
- 	offset += sizeof(struct fru_multirec_oem_header);
- 
-+	(void) len;
-+	(void) h;
-+
- 	if(!badParams){
- 		/* the 'OEM' field is already checked in caller */
- 		if( argc > OEM_KONTRON_SUBCOMMAND_ARG_POS ){
 @@ -1867,18 +1810,17 @@
  
  			uint8_t record_checksum =0;
@@ -210,10 +188,10 @@ diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
  							freq, min_freq, max_freq);
  				}
  				printf("\n");
-@@ -3835,6 +3774,8 @@
+@@ -3860,6 +3793,8 @@ ipmi_fru_get_multirec_size_from_file(char * pFileName,
  	}
  
- 	/* Retreive length */
+ 	/* Retrieve length */
 +#if 0 /* OS-8593 SmartOS */
 +	/* The if statements here are never true -Wtautological-compare */
  	if (((header.offset.internal * 8) > (header.offset.internal * 8)) &&
@@ -227,10 +205,10 @@ diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
  
  	*pSize = end - (header.offset.multi * 8);
  	*pOffset = (header.offset.multi * 8);
-@@ -4022,6 +3964,8 @@
+@@ -4047,6 +3983,8 @@ ipmi_fru_get_multirec_location_from_fru(struct ipmi_intf * intf,
  	end = pFruInfo->size;
  
- 	/* Retreive length */
+ 	/* Retrieve length */
 +#if 0 /* OS-8593 SmartOS */
 +	/* The if statements here are never true -Wtautological-compare */
  	if (((header.offset.internal * 8) > (header.offset.internal * 8)) &&
@@ -244,32 +222,6 @@ diff -ruN a/lib/ipmi_fru.c b/lib/ipmi_fru.c
  
  	*pRetSize = end;
  	*pRetLocation = 8 * header.offset.multi;
-@@ -4651,7 +4596,6 @@
- 	struct fru_header header;
- 	uint8_t msg_data[4];
- 	uint8_t checksum;
--	int i = 0;
- 	int rc = 1;
- 	uint8_t *fru_data = NULL;
- 	uint8_t *fru_area = NULL;
-@@ -4780,7 +4724,7 @@
- 	f_index= f_index - 0x30;
- 
- 	/*Seek to field index */
--	for (i=0; i <= f_index; i++) {
-+	for (uint8_t i=0; i <= f_index; i++) {
- 		fru_field_offset_tmp = fru_field_offset;
- 		if (fru_area != NULL) {
- 			free(fru_area);
-@@ -4803,7 +4747,7 @@
- 
- 		checksum = 0;
- 		/* Calculate Header Checksum */
--		for (i = 0; i < fru_section_len - 1; i++)
-+		for (uint32_t i = 0; i < fru_section_len - 1; i++)
- 		{
- 			checksum += fru_data[i];
- 		}
 @@ -4986,7 +4930,7 @@
  		else
  			break;
@@ -345,23 +297,6 @@ diff -ruN a/src/plugins/serial/serial_basic.c b/src/plugins/serial/serial_basic.
  			/* move non-parsed part of the buffer to the beginning */
  			memmove(recv_ctx->buffer, recv_ctx->buffer + rv,
  					recv_ctx->buffer_size - rv);
-@@ -613,7 +611,7 @@
- 	uint8_t * data = msg, seq;
- 	struct ipmb_msg_hdr * hdr = (struct ipmb_msg_hdr *) msg;
- 	struct ipmi_send_message_rq * inner_rq = NULL, * outer_rq = NULL;
--	int bridging_level;
-+	size_t bridging_level;
- 
- 	/* acquire bridging level */
- 	if (intf->target_addr && intf->target_addr != intf->my_addr) {
-@@ -831,6 +829,7 @@
- 	clock_t start, tm;
- 	int rv, netFn, rqSeq;
- 
-+	(void) max_len;
- 	start = clock();
- 
- 	do {
 @@ -885,7 +884,7 @@
  		tm = clock() - start;
  
@@ -395,41 +330,6 @@ diff -ruN a/src/plugins/serial/serial_terminal.c b/src/plugins/serial/serial_ter
  } rates[] = {
  	{ B2400, 2400 },
  	{ B9600, 9600 },
-@@ -150,7 +148,7 @@
- 	struct termios ti;
- 	unsigned int rate = 9600;
- 	char *p;
--	int i;
-+	size_t i;
- 
- 	if (!intf->devfile) {
- 		lprintf(LOG_ERR, "Serial device is not specified");
-@@ -474,7 +472,7 @@
- 	struct serial_term_hdr * term_hdr = (struct serial_term_hdr *) msg;
- 	struct ipmi_send_message_rq * outer_rq = NULL;
- 	struct ipmi_send_message_rq * inner_rq = NULL;
--	int bridging_level;
-+	size_t bridging_level;
- 
- 	/* acquire bridging level */
- 	if (intf->target_addr && intf->target_addr != intf->my_addr) {
-@@ -636,7 +634,7 @@
- 
- 	/* body */
- 	for (i = 0; i < msg_len; i++) {
--		buf += sprintf( buf, "%02x", msg[i]);
-+		buf += sprintf((char *)buf, "%02x", msg[i]);
- 	}
- 
- 	/* stop character */
-@@ -728,6 +726,7 @@
- 	clock_t start, tm;
- 	int rv, netFn, rqSeq;
- 
-+	(void) max_len;
- 	start = clock();
- 
- 	do {
 @@ -774,7 +773,7 @@
  		tm = clock() - start;
  

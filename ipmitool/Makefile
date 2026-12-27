@@ -21,7 +21,7 @@
 # Copyright 2020 Joyent, Inc.
 #
 
-VER =	ipmitool-1.8.18
+VER =	ipmitool-IPMITOOL_1_8_19
 
 include ../Makefile.defs
 
@@ -35,9 +35,15 @@ AUTOCONF_ENV += \
 	INSTALL="ginstall -c"
 AUTOCONF_OPTS += \
 	--enable-solaris-opt \
-	--enable-intf-lanplus
+	--enable-intf-lanplus \
+	--disable-registry-download
 
 PATCHES +=	Patches/*
+
+#
+# The upstream tag archive has no generated configure.
+#
+FROB_SENTINEL.32 = (cd $(VER.32); env - PATH=$(PATH) autoreconf -fi)
 
 include ../Makefile.targ
 
