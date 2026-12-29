@@ -1,7 +1,7 @@
 --- configure.ac_orig	2020-12-15 10:06:02.792818880 +0000
 +++ configure.ac	2020-12-15 10:08:29.547472840 +0000
-@@ -134,12 +134,10 @@
- AC_ISC_POSIX
+@@ -128,12 +128,10 @@
+ AC_PROG_LN_S
  
  
 -AC_PATH_PROG([PATH_PERL], [perl])
