@@ -23,14 +23,14 @@
 # Copyright 2026 Edgecast Cloud LLC.
 #
 
-VER =	rsync-3.5.0
+VER =	rsync-3.5.2
 
 include ../Makefile.defs
 
 AUTOCONF_ENV += \
 	LD_OPTIONS="-M $(BASE)/mapfile_noexstk"
 AUTOCONF_OPTS += --with-included-popt --enable-ipv6 \
-	--disable-zstd --disable-lz4 --disable-xxhash --disable-openssl
+	--disable-zstd --disable-lz4 --disable-xxhash --disable-openssl --disable-idn
 
 BUILD32 =
 BUILD64 = yes
