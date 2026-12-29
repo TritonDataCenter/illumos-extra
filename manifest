@@ -665,6 +665,8 @@ f usr/share/vim/vim92/autoload/README.txt 0444 root bin
 f usr/share/vim/vim92/autoload/RstFold.vim 0444 root bin
 f usr/share/vim/vim92/autoload/ada.vim 0444 root bin
 f usr/share/vim/vim92/autoload/adacomplete.vim 0444 root bin
+f usr/share/vim/vim92/autoload/beancount.vim 0444 root bin
+f usr/share/vim/vim92/autoload/beancountcomplete.vim 0444 root bin
 f usr/share/vim/vim92/autoload/bitbake.vim 0444 root bin
 d usr/share/vim/vim92/autoload/cargo 0555 root bin
 f usr/share/vim/vim92/autoload/cargo.vim 0444 root bin
@@ -748,6 +750,7 @@ f usr/share/vim/vim92/colors/lists/default.vim 0444 root bin
 f usr/share/vim/vim92/colors/lunaperche.vim 0444 root bin
 f usr/share/vim/vim92/colors/morning.vim 0444 root bin
 f usr/share/vim/vim92/colors/murphy.vim 0444 root bin
+f usr/share/vim/vim92/colors/novum.vim 0444 root bin
 f usr/share/vim/vim92/colors/pablo.vim 0444 root bin
 f usr/share/vim/vim92/colors/peachpuff.vim 0444 root bin
 f usr/share/vim/vim92/colors/quiet.vim 0444 root bin
@@ -768,6 +771,7 @@ f usr/share/vim/vim92/compiler/ant.vim 0444 root bin
 f usr/share/vim/vim92/compiler/bash.vim 0444 root bin
 f usr/share/vim/vim92/compiler/bcc.vim 0444 root bin
 f usr/share/vim/vim92/compiler/bdf.vim 0444 root bin
+f usr/share/vim/vim92/compiler/bean_check.vim 0444 root bin
 f usr/share/vim/vim92/compiler/cargo.vim 0444 root bin
 f usr/share/vim/vim92/compiler/checkstyle.vim 0444 root bin
 f usr/share/vim/vim92/compiler/cm3.vim 0444 root bin
@@ -807,6 +811,7 @@ f usr/share/vim/vim92/compiler/go.vim 0444 root bin
 f usr/share/vim/vim92/compiler/haml.vim 0444 root bin
 f usr/share/vim/vim92/compiler/hare.vim 0444 root bin
 f usr/share/vim/vim92/compiler/hp_acc.vim 0444 root bin
+f usr/share/vim/vim92/compiler/iar.vim 0444 root bin
 f usr/share/vim/vim92/compiler/icc.vim 0444 root bin
 f usr/share/vim/vim92/compiler/icon.vim 0444 root bin
 f usr/share/vim/vim92/compiler/ifort.vim 0444 root bin
@@ -820,6 +825,7 @@ f usr/share/vim/vim92/compiler/jjs.vim 0444 root bin
 f usr/share/vim/vim92/compiler/jq.vim 0444 root bin
 f usr/share/vim/vim92/compiler/jshint.vim 0444 root bin
 f usr/share/vim/vim92/compiler/jsonlint.vim 0444 root bin
+f usr/share/vim/vim92/compiler/just.vim 0444 root bin
 f usr/share/vim/vim92/compiler/mcs.vim 0444 root bin
 f usr/share/vim/vim92/compiler/mips_c.vim 0444 root bin
 f usr/share/vim/vim92/compiler/mipspro_c89.vim 0444 root bin
@@ -879,6 +885,7 @@ f usr/share/vim/vim92/compiler/yamllint.vim 0444 root bin
 f usr/share/vim/vim92/compiler/zig.vim 0444 root bin
 f usr/share/vim/vim92/compiler/zig_build.vim 0444 root bin
 f usr/share/vim/vim92/compiler/zig_build_exe.vim 0444 root bin
+f usr/share/vim/vim92/compiler/zig_cc.vim 0444 root bin
 f usr/share/vim/vim92/compiler/zig_test.vim 0444 root bin
 f usr/share/vim/vim92/compiler/zsh.vim 0444 root bin
 f usr/share/vim/vim92/defaults.vim 0444 root bin
@@ -1049,6 +1056,7 @@ f usr/share/vim/vim92/ftplugin/aap.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/abap.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/abaqus.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/ada.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/algol68.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/alsaconf.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/ant.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/antlr4.vim 0444 root bin
@@ -1056,6 +1064,7 @@ f usr/share/vim/vim92/ftplugin/apache.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/arch.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/arduino.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/art.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/ascendc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/asciidoc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/asm.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/aspvbs.vim 0444 root bin
@@ -1066,7 +1075,10 @@ f usr/share/vim/vim92/ftplugin/automake.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/awk.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/bash.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/basic.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/bats.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/bazelrc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/bdf.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/beancount.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/bindzone.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/bitbake.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/bp.vim 0444 root bin
@@ -1147,16 +1159,19 @@ f usr/share/vim/vim92/ftplugin/fvwm.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gdb.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gdscript.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gdshader.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/ghostty.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/git.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gitattributes.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gitcommit.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gitconfig.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gitignore.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gitrebase.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/gitrevlist.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gitsendemail.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/go.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/goaccess.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gomod.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/gowork.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gpg.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/gprof.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/graphql.vim 0444 root bin
@@ -1173,6 +1188,8 @@ f usr/share/vim/vim92/ftplugin/hcl.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/heex.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/help.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/hgcommit.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/hip.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/hlsl.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/hlsplaylist.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/hog.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/hostconf.vim 0444 root bin
@@ -1183,6 +1200,7 @@ f usr/share/vim/vim92/ftplugin/htmldjango.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/hurl.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/hyprlang.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/i3config.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/icalendar.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/icon.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/indent.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/initex.vim 0444 root bin
@@ -1192,11 +1210,13 @@ f usr/share/vim/vim92/ftplugin/java.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/javacc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/javascript.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/javascriptreact.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/jinja.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/jproperties.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/jq.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/json.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/json5.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/jsonc.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/jsonld.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/jsonnet.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/jsp.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/julia.vim 0444 root bin
@@ -1253,9 +1273,11 @@ f usr/share/vim/vim92/ftplugin/msmessages.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/muttrc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/mysql.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/nanorc.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/nasm.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/neomuttrc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/netrc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/nginx.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/nickel.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/nim.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/nix.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/nroff.vim 0444 root bin
@@ -1302,6 +1324,7 @@ f usr/share/vim/vim92/ftplugin/quarto.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/r.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/racc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/racket.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/radvd.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/raku.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/rasi.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/readline.vim 0444 root bin
@@ -1313,6 +1336,7 @@ f usr/share/vim/vim92/ftplugin/rhelp.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/rmd.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/rnc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/rnoweb.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/robot.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/roc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/routeros.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/rpl.vim 0444 root bin
@@ -1370,6 +1394,7 @@ f usr/share/vim/vim92/ftplugin/tf.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/thrift.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/tidy.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/tmux.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/tolk.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/toml.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/treetop.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/tt2html.vim 0444 root bin
@@ -1395,11 +1420,13 @@ f usr/share/vim/vim92/ftplugin/vue.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/wat.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/wget.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/wget2.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/wks.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xcompose.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xdefaults.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xf86conf.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xhtml.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xinetd.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/xkb.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xml.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xmodmap.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xs.vim 0444 root bin
@@ -1407,6 +1434,7 @@ f usr/share/vim/vim92/ftplugin/xsd.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/xslt.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/yacc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/yaml.vim 0444 root bin
+f usr/share/vim/vim92/ftplugin/yara.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/zathurarc.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/zig.vim 0444 root bin
 f usr/share/vim/vim92/ftplugin/zimbu.vim 0444 root bin
@@ -1424,16 +1452,20 @@ f usr/share/vim/vim92/indent/aap.vim 0444 root bin
 f usr/share/vim/vim92/indent/ada.vim 0444 root bin
 f usr/share/vim/vim92/indent/ant.vim 0444 root bin
 f usr/share/vim/vim92/indent/arduino.vim 0444 root bin
+f usr/share/vim/vim92/indent/ascendc.vim 0444 root bin
 f usr/share/vim/vim92/indent/astro.vim 0444 root bin
 f usr/share/vim/vim92/indent/automake.vim 0444 root bin
 f usr/share/vim/vim92/indent/awk.vim 0444 root bin
 f usr/share/vim/vim92/indent/bash.vim 0444 root bin
 f usr/share/vim/vim92/indent/basic.vim 0444 root bin
+f usr/share/vim/vim92/indent/bats.vim 0444 root bin
+f usr/share/vim/vim92/indent/beancount.vim 0444 root bin
 f usr/share/vim/vim92/indent/bib.vim 0444 root bin
 f usr/share/vim/vim92/indent/bitbake.vim 0444 root bin
 f usr/share/vim/vim92/indent/bst.vim 0444 root bin
 f usr/share/vim/vim92/indent/bzl.vim 0444 root bin
 f usr/share/vim/vim92/indent/c.vim 0444 root bin
+f usr/share/vim/vim92/indent/cabal.vim 0444 root bin
 f usr/share/vim/vim92/indent/cdl.vim 0444 root bin
 f usr/share/vim/vim92/indent/ch.vim 0444 root bin
 f usr/share/vim/vim92/indent/chaiscript.vim 0444 root bin
@@ -1479,8 +1511,11 @@ f usr/share/vim/vim92/indent/go.vim 0444 root bin
 f usr/share/vim/vim92/indent/gyp.vim 0444 root bin
 f usr/share/vim/vim92/indent/haml.vim 0444 root bin
 f usr/share/vim/vim92/indent/hamster.vim 0444 root bin
+f usr/share/vim/vim92/indent/handlebars.vim 0444 root bin
 f usr/share/vim/vim92/indent/hare.vim 0444 root bin
 f usr/share/vim/vim92/indent/hcl.vim 0444 root bin
+f usr/share/vim/vim92/indent/hip.vim 0444 root bin
+f usr/share/vim/vim92/indent/hlsl.vim 0444 root bin
 f usr/share/vim/vim92/indent/hog.vim 0444 root bin
 f usr/share/vim/vim92/indent/html.vim 0444 root bin
 f usr/share/vim/vim92/indent/htmldjango.vim 0444 root bin
@@ -1493,8 +1528,10 @@ f usr/share/vim/vim92/indent/javascriptreact.vim 0444 root bin
 f usr/share/vim/vim92/indent/json.vim 0444 root bin
 f usr/share/vim/vim92/indent/json5.vim 0444 root bin
 f usr/share/vim/vim92/indent/jsonc.vim 0444 root bin
+f usr/share/vim/vim92/indent/jsonld.vim 0444 root bin
 f usr/share/vim/vim92/indent/jsp.vim 0444 root bin
 f usr/share/vim/vim92/indent/julia.vim 0444 root bin
+f usr/share/vim/vim92/indent/karel.vim 0444 root bin
 f usr/share/vim/vim92/indent/kdl.vim 0444 root bin
 f usr/share/vim/vim92/indent/kotlin.vim 0444 root bin
 f usr/share/vim/vim92/indent/krl.vim 0444 root bin
@@ -1525,6 +1562,7 @@ f usr/share/vim/vim92/indent/odin.vim 0444 root bin
 f usr/share/vim/vim92/indent/pascal.vim 0444 root bin
 f usr/share/vim/vim92/indent/perl.vim 0444 root bin
 f usr/share/vim/vim92/indent/php.vim 0444 root bin
+f usr/share/vim/vim92/indent/pkl.vim 0444 root bin
 f usr/share/vim/vim92/indent/postscr.vim 0444 root bin
 f usr/share/vim/vim92/indent/pov.vim 0444 root bin
 f usr/share/vim/vim92/indent/prolog.vim 0444 root bin
@@ -1562,6 +1600,7 @@ f usr/share/vim/vim92/indent/sql.vim 0444 root bin
 f usr/share/vim/vim92/indent/sqlanywhere.vim 0444 root bin
 f usr/share/vim/vim92/indent/sshconfig.vim 0444 root bin
 f usr/share/vim/vim92/indent/stylus.vim 0444 root bin
+f usr/share/vim/vim92/indent/swift.vim 0444 root bin
 f usr/share/vim/vim92/indent/systemverilog.vim 0444 root bin
 f usr/share/vim/vim92/indent/tcl.vim 0444 root bin
 f usr/share/vim/vim92/indent/tcsh.vim 0444 root bin
@@ -1668,8 +1707,6 @@ f usr/share/vim/vim92/pack/dist/opt/editorconfig/autoload/editorconfig_core/util
 d usr/share/vim/vim92/pack/dist/opt/editorconfig/doc 0555 root bin
 f usr/share/vim/vim92/pack/dist/opt/editorconfig/doc/editorconfig.txt 0444 root bin
 f usr/share/vim/vim92/pack/dist/opt/editorconfig/doc/tags 0444 root bin
-d usr/share/vim/vim92/pack/dist/opt/editorconfig/ftdetect 0555 root bin
-f usr/share/vim/vim92/pack/dist/opt/editorconfig/ftdetect/editorconfig.vim 0444 root bin
 d usr/share/vim/vim92/pack/dist/opt/editorconfig/plugin 0555 root bin
 f usr/share/vim/vim92/pack/dist/opt/editorconfig/plugin/editorconfig.vim 0444 root bin
 d usr/share/vim/vim92/pack/dist/opt/justify 0555 root bin
@@ -1773,6 +1810,7 @@ f usr/share/vim/vim92/syntax/ada.vim 0444 root bin
 f usr/share/vim/vim92/syntax/aflex.vim 0444 root bin
 f usr/share/vim/vim92/syntax/ahdl.vim 0444 root bin
 f usr/share/vim/vim92/syntax/aidl.vim 0444 root bin
+f usr/share/vim/vim92/syntax/algol68.vim 0444 root bin
 f usr/share/vim/vim92/syntax/alsaconf.vim 0444 root bin
 f usr/share/vim/vim92/syntax/amiga.vim 0444 root bin
 f usr/share/vim/vim92/syntax/aml.vim 0444 root bin
@@ -1786,6 +1824,7 @@ f usr/share/vim/vim92/syntax/aptconf.vim 0444 root bin
 f usr/share/vim/vim92/syntax/arch.vim 0444 root bin
 f usr/share/vim/vim92/syntax/arduino.vim 0444 root bin
 f usr/share/vim/vim92/syntax/art.vim 0444 root bin
+f usr/share/vim/vim92/syntax/ascendc.vim 0444 root bin
 f usr/share/vim/vim92/syntax/asciidoc.vim 0444 root bin
 f usr/share/vim/vim92/syntax/asm.vim 0444 root bin
 f usr/share/vim/vim92/syntax/asm68k.vim 0444 root bin
@@ -1810,8 +1849,11 @@ f usr/share/vim/vim92/syntax/b.vim 0444 root bin
 f usr/share/vim/vim92/syntax/baan.vim 0444 root bin
 f usr/share/vim/vim92/syntax/bash.vim 0444 root bin
 f usr/share/vim/vim92/syntax/basic.vim 0444 root bin
+f usr/share/vim/vim92/syntax/bats.vim 0444 root bin
+f usr/share/vim/vim92/syntax/bazelrc.vim 0444 root bin
 f usr/share/vim/vim92/syntax/bc.vim 0444 root bin
 f usr/share/vim/vim92/syntax/bdf.vim 0444 root bin
+f usr/share/vim/vim92/syntax/beancount.vim 0444 root bin
 f usr/share/vim/vim92/syntax/bib.vim 0444 root bin
 f usr/share/vim/vim92/syntax/bindzone.vim 0444 root bin
 f usr/share/vim/vim92/syntax/bitbake.vim 0444 root bin
@@ -1924,6 +1966,7 @@ f usr/share/vim/vim92/syntax/dylan.vim 0444 root bin
 f usr/share/vim/vim92/syntax/dylanintr.vim 0444 root bin
 f usr/share/vim/vim92/syntax/dylanlid.vim 0444 root bin
 f usr/share/vim/vim92/syntax/ecd.vim 0444 root bin
+f usr/share/vim/vim92/syntax/ed.vim 0444 root bin
 f usr/share/vim/vim92/syntax/edif.vim 0444 root bin
 f usr/share/vim/vim92/syntax/editorconfig.vim 0444 root bin
 f usr/share/vim/vim92/syntax/eiffel.vim 0444 root bin
@@ -1977,8 +2020,10 @@ f usr/share/vim/vim92/syntax/gitconfig.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gitignore.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gitolite.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gitrebase.vim 0444 root bin
+f usr/share/vim/vim92/syntax/gitrevlist.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gitsendemail.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gkrellmrc.vim 0444 root bin
+f usr/share/vim/vim92/syntax/glimmer.vim 0444 root bin
 f usr/share/vim/vim92/syntax/glsl.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gnash.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gnuplot.vim 0444 root bin
@@ -2000,6 +2045,7 @@ f usr/share/vim/vim92/syntax/gvpr.vim 0444 root bin
 f usr/share/vim/vim92/syntax/gyp.vim 0444 root bin
 f usr/share/vim/vim92/syntax/haml.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hamster.vim 0444 root bin
+f usr/share/vim/vim92/syntax/handlebars.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hare.vim 0444 root bin
 f usr/share/vim/vim92/syntax/haredoc.vim 0444 root bin
 f usr/share/vim/vim92/syntax/haskell.vim 0444 root bin
@@ -2012,7 +2058,9 @@ f usr/share/vim/vim92/syntax/help_ru.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hercules.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hex.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hgcommit.vim 0444 root bin
+f usr/share/vim/vim92/syntax/hip.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hitest.vim 0444 root bin
+f usr/share/vim/vim92/syntax/hlsl.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hlsplaylist.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hog.vim 0444 root bin
 f usr/share/vim/vim92/syntax/hollywood.vim 0444 root bin
@@ -2027,6 +2075,7 @@ f usr/share/vim/vim92/syntax/htmlos.vim 0444 root bin
 f usr/share/vim/vim92/syntax/i3config.vim 0444 root bin
 f usr/share/vim/vim92/syntax/ia64.vim 0444 root bin
 f usr/share/vim/vim92/syntax/ibasic.vim 0444 root bin
+f usr/share/vim/vim92/syntax/icalendar.vim 0444 root bin
 f usr/share/vim/vim92/syntax/icemenu.vim 0444 root bin
 f usr/share/vim/vim92/syntax/icon.vim 0444 root bin
 f usr/share/vim/vim92/syntax/idl.vim 0444 root bin
@@ -2056,6 +2105,7 @@ f usr/share/vim/vim92/syntax/jq.vim 0444 root bin
 f usr/share/vim/vim92/syntax/json.vim 0444 root bin
 f usr/share/vim/vim92/syntax/json5.vim 0444 root bin
 f usr/share/vim/vim92/syntax/jsonc.vim 0444 root bin
+f usr/share/vim/vim92/syntax/jsonld.vim 0444 root bin
 f usr/share/vim/vim92/syntax/jsp.vim 0444 root bin
 f usr/share/vim/vim92/syntax/julia.vim 0444 root bin
 f usr/share/vim/vim92/syntax/kconfig.vim 0444 root bin
@@ -2112,6 +2162,7 @@ f usr/share/vim/vim92/syntax/manconf.vim 0444 root bin
 f usr/share/vim/vim92/syntax/manual.vim 0444 root bin
 f usr/share/vim/vim92/syntax/maple.vim 0444 root bin
 f usr/share/vim/vim92/syntax/markdown.vim 0444 root bin
+f usr/share/vim/vim92/syntax/marko.vim 0444 root bin
 f usr/share/vim/vim92/syntax/masm.vim 0444 root bin
 f usr/share/vim/vim92/syntax/mason.vim 0444 root bin
 f usr/share/vim/vim92/syntax/master.vim 0444 root bin
@@ -2247,6 +2298,7 @@ f usr/share/vim/vim92/syntax/r.vim 0444 root bin
 f usr/share/vim/vim92/syntax/racc.vim 0444 root bin
 f usr/share/vim/vim92/syntax/racket.vim 0444 root bin
 f usr/share/vim/vim92/syntax/radiance.vim 0444 root bin
+f usr/share/vim/vim92/syntax/radvd.vim 0444 root bin
 f usr/share/vim/vim92/syntax/raku.vim 0444 root bin
 f usr/share/vim/vim92/syntax/raml.vim 0444 root bin
 f usr/share/vim/vim92/syntax/rapid.vim 0444 root bin
@@ -2300,6 +2352,7 @@ f usr/share/vim/vim92/syntax/sensors.vim 0444 root bin
 f usr/share/vim/vim92/syntax/services.vim 0444 root bin
 f usr/share/vim/vim92/syntax/setserial.vim 0444 root bin
 f usr/share/vim/vim92/syntax/sexplib.vim 0444 root bin
+f usr/share/vim/vim92/syntax/sgf.vim 0444 root bin
 f usr/share/vim/vim92/syntax/sgml.vim 0444 root bin
 f usr/share/vim/vim92/syntax/sgmldecl.vim 0444 root bin
 f usr/share/vim/vim92/syntax/sgmllnx.vim 0444 root bin
@@ -2356,8 +2409,12 @@ f usr/share/vim/vim92/syntax/squirrel.vim 0444 root bin
 f usr/share/vim/vim92/syntax/srec.vim 0444 root bin
 f usr/share/vim/vim92/syntax/srt.vim 0444 root bin
 f usr/share/vim/vim92/syntax/ssa.vim 0444 root bin
+f usr/share/vim/vim92/syntax/sshallowedsigners.vim 0444 root bin
+f usr/share/vim/vim92/syntax/sshauthorizedkeys.vim 0444 root bin
 f usr/share/vim/vim92/syntax/sshconfig.vim 0444 root bin
 f usr/share/vim/vim92/syntax/sshdconfig.vim 0444 root bin
+f usr/share/vim/vim92/syntax/sshknownhosts.vim 0444 root bin
+f usr/share/vim/vim92/syntax/sshpublickey.vim 0444 root bin
 f usr/share/vim/vim92/syntax/st.vim 0444 root bin
 f usr/share/vim/vim92/syntax/stata.vim 0444 root bin
 f usr/share/vim/vim92/syntax/stp.vim 0444 root bin
@@ -2365,6 +2422,7 @@ f usr/share/vim/vim92/syntax/strace.vim 0444 root bin
 f usr/share/vim/vim92/syntax/structurizr.vim 0444 root bin
 f usr/share/vim/vim92/syntax/stylus.vim 0444 root bin
 f usr/share/vim/vim92/syntax/sudoers.vim 0444 root bin
+f usr/share/vim/vim92/syntax/svelte.vim 0444 root bin
 f usr/share/vim/vim92/syntax/svg.vim 0444 root bin
 f usr/share/vim/vim92/syntax/svn.vim 0444 root bin
 f usr/share/vim/vim92/syntax/swayconfig.vim 0444 root bin
@@ -2402,6 +2460,7 @@ f usr/share/vim/vim92/syntax/tidy.vim 0444 root bin
 f usr/share/vim/vim92/syntax/tilde.vim 0444 root bin
 f usr/share/vim/vim92/syntax/tli.vim 0444 root bin
 f usr/share/vim/vim92/syntax/tmux.vim 0444 root bin
+f usr/share/vim/vim92/syntax/tolk.vim 0444 root bin
 f usr/share/vim/vim92/syntax/toml.vim 0444 root bin
 f usr/share/vim/vim92/syntax/tpp.vim 0444 root bin
 f usr/share/vim/vim92/syntax/trasys.vim 0444 root bin
@@ -2460,6 +2519,7 @@ f usr/share/vim/vim92/syntax/wget.vim 0444 root bin
 f usr/share/vim/vim92/syntax/wget2.vim 0444 root bin
 f usr/share/vim/vim92/syntax/whitespace.vim 0444 root bin
 f usr/share/vim/vim92/syntax/winbatch.vim 0444 root bin
+f usr/share/vim/vim92/syntax/wks.vim 0444 root bin
 f usr/share/vim/vim92/syntax/wml.vim 0444 root bin
 f usr/share/vim/vim92/syntax/wsh.vim 0444 root bin
 f usr/share/vim/vim92/syntax/wsml.vim 0444 root bin
@@ -2516,6 +2576,7 @@ f usr/share/vim/vim92/tools/vimspell.txt 0444 root bin
 f usr/share/vim/vim92/tools/xcmdsrv_client.c 0444 root bin
 d usr/share/vim/vim92/tutor 0555 root bin
 f usr/share/vim/vim92/tutor/README.el.txt 0444 root bin
+f usr/share/vim/vim92/tutor/README.it.txt 0444 root bin
 f usr/share/vim/vim92/tutor/README.txt 0444 root bin
 f usr/share/vim/vim92/vimrc_example.vim 0444 root bin
 # wget
