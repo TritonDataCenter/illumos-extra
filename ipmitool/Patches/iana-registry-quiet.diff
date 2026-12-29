@@ -1,0 +1,25 @@
+SmartOS local: the platform does not ship the IANA PEN registry, so report
+its absence only with -v.
+
+diff --git a/lib/ipmi_strings.c b/lib/ipmi_strings.c
+index c8fc2d0..844a3d9 100644
+--- a/lib/ipmi_strings.c
++++ b/lib/ipmi_strings.c
+@@ -1515,7 +1515,7 @@ int oem_info_list_load(oem_valstr_list_t **list)
+ 		 */
+ 		in = fopen(IANADIR PATH_SEPARATOR IANA_PEN_REGISTRY, "r");
+ 		if (!in) {
+-			lperror(LOG_ERR, "IANA PEN registry open failed");
++			lperror(LOG_INFO, "IANA PEN registry open failed");
+ 			return -1;
+ 		}
+ 	}
+@@ -1734,7 +1734,7 @@ void ipmi_oem_info_init()
+ 	}
+ 
+ 	if ((count = oem_info_list_load(&oemlist)) < 1) {
+-		lprintf(LOG_WARN, "Failed to load entries from IANA PEN Registry");
++		lprintf(LOG_INFO, "Failed to load entries from IANA PEN Registry");
+ 		count = 0;
+ 	}
+ 
