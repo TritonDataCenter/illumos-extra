@@ -24,9 +24,13 @@
 # Copyright 2026 Edgecast Cloud LLC.
 #
 
-VER =	openssh-10.6p2
+VER =	openssh-10.7p1
 
 include ../Makefile.defs
+
+# The 10.7p2 tarball is the 10.7p1 tarball under a new name, and unpacks
+# into openssh-10.7p1.
+TARBALL =	openssh-10.7p2.tar.gz
 
 UNPACK_SENTINEL =	configure.ac
 

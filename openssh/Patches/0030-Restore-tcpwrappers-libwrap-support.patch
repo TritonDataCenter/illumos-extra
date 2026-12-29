@@ -12,10 +12,10 @@ and commit f2719b7c2b8a3b14d778d8a6d8dc729b5174b054.
  3 files changed, 93 insertions(+)
 
 diff --git a/configure.ac b/configure.ac
-index 4bca047aa..a9392a199 100644
+index fb93c8c21..88ef7c7b8 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -1836,6 +1836,62 @@ else
+@@ -1858,6 +1858,62 @@ else
  	AC_MSG_RESULT([no])
  fi
  
@@ -77,15 +77,15 @@ index 4bca047aa..a9392a199 100644
 +
  # Check whether user wants to use ldns
  LDNS_MSG="no"
- AC_ARG_WITH(ldns,
-@@ -5949,6 +6005,7 @@ echo "                       PAM support: $PAM_MSG"
+ AC_ARG_WITH([experimental-ldns],
+@@ -5980,6 +6036,7 @@ echo "                       PAM support: $PAM_MSG"
  echo "                   OSF SIA support: $SIA_MSG"
  echo "                 KerberosV support: $KRB5_MSG"
  echo "                   SELinux support: $SELINUX_MSG"
 +echo "              TCP Wrappers support: $TCPW_MSG"
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "                   libldns support: $LDNS_MSG"
- echo "  Solaris process contract support: $SPC_MSG"
+ echo "                    libasr support: $ASR_MSG"
 diff --git a/sshd-session.c b/sshd-session.c
 index 9b28f9178..c3da96a25 100644
 --- a/sshd-session.c

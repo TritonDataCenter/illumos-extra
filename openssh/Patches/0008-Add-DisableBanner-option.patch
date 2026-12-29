@@ -88,7 +88,7 @@ index 20fb8588b..78cfa70b5 100644
  		options->fingerprint_hash = SSH_FP_HASH_DEFAULT;
  #ifdef ENABLE_SK_INTERNAL
 diff --git a/readconf.h b/readconf.h
-index dbcb41725..b05c3613f 100644
+index 77d79551c..12f91bfd0 100644
 --- a/readconf.h
 +++ b/readconf.h
 @@ -190,6 +190,9 @@ typedef struct {
@@ -101,10 +101,10 @@ index dbcb41725..b05c3613f 100644
  }       Options;
  
  #define SSH_PUBKEY_AUTH_NO	0x00
-@@ -238,6 +241,13 @@ typedef struct {
- const char *kex_default_pk_alg(void);
+@@ -243,6 +246,13 @@ const char *kex_default_pk_alg(void);
  char	*ssh_connection_hash(const char *thishost, const char *host,
      const char *portstr, const char *user, const char *jump_host);
+ char	*ssh_jump_spec(const Options *);
 +
 +#ifdef DISABLE_BANNER
 +#define SSH_DISABLEBANNER_NO		0

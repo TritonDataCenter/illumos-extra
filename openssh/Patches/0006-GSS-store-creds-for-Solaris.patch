@@ -13,13 +13,13 @@ Subject: [PATCH] GSS store creds for illumos
  6 files changed, 82 insertions(+), 1 deletion(-)
 
 diff --git a/configure.ac b/configure.ac
-index bb4d065f1..773304529 100644
+index fb5c01030..bfd0e1bfe 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -1272,6 +1272,9 @@ if (setsockopt(s, IPPROTO_IP, IP_TOS, &one, sizeof(one)) == -1)
+@@ -1292,6 +1292,9 @@ if (setsockopt(s, IPPROTO_IP, IP_TOS, &one, sizeof(one)) == -1)
+ 		fi
  		],
  	)
- 	TEST_SHELL=$SHELL	# let configure find us a capable shell
 +	AC_DEFINE([USE_GSS_STORE_CRED], [1], [Use the illumos-style GSS cred store])
 +	AC_DEFINE([GSSAPI_STORECREDS_NEEDS_RUID], [1], [GSSAPI storecreds needs ruid])
 +	AC_DEFINE([HAVE_PAM_AUSER], [1], [pam_auser])
