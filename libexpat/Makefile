@@ -23,7 +23,7 @@
 # Copyright 2026 Edgecast Cloud LLC.
 #
 
-VER =	expat-2.10.0
+VER =	expat-2.11.0
 
 include ../Makefile.defs
 
