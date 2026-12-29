@@ -39,6 +39,7 @@
 /gzip/gzip-1.3.5-32
 /idnkit/idnkit-2.3-32strap
 /ipmitool/ipmitool-1.8.18-32
+/jq/jq-1.8.2-64
 /less/less-661-64
 /libexpat/expat-2.8.*-32*
 /libexpat/expat-2.8.*-64*

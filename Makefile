@@ -70,6 +70,7 @@ SUBDIRS = \
 	gtar \
 	gzip \
 	ipmitool \
+	jq \
 	less \
 	libexpat \
 	libidn \
