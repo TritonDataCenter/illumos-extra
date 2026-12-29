@@ -33,6 +33,8 @@ CFLAGS += \
 	-fno-inline-functions-called-once \
 	-fno-inline-small-functions
 
+LDFLAGS += $(ZASLR)
+
 include ../Makefile.targ
 
 CTF_PROGRAMS_USR_SBIN = \

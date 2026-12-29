@@ -1,0 +1,677 @@
+diff --git a/src/lldp_debug.c b/src/lldp_debug.c
+index 30ad131..20459ab 100644
+--- a/src/lldp_debug.c
++++ b/src/lldp_debug.c
+@@ -206,7 +206,10 @@ void debug_hex_strcat(uint8_t *dst, uint8_t *hextodump, int size)
+   int i;
+   int len = 0;
+   char *logstr = NULL;
+-  
++
++	if (size <= 0)
++		return;
++
+ 	logstr = (char *)calloc(1, (size * 3) + 2);
+ 	if (logstr == NULL)
+ 	{
+diff --git a/src/lldp_main.c b/src/lldp_main.c
+index a458eae..242b5b5 100644
+--- a/src/lldp_main.c
++++ b/src/lldp_main.c
+@@ -77,6 +77,10 @@
+ 
+ #include "platform/framehandler.h"
+ 
++#ifdef __sun
++#include <priv.h>
++#endif
++
+ /* XXX SmartOS - globals go here. */
+ char lldp_systemname[512];
+ char lldp_systemdesc[512];
+@@ -103,7 +107,6 @@ void usage();
+ 
+ int initializeLLDP();
+ void cleanupLLDP();
+-void handle_segfault();
+ 
+ #ifndef WIN32
+ /*
+@@ -113,6 +116,9 @@ void handle_segfault();
+  */
+ #define	LLDP_CLIENT_TIMEOUT_SEC	2
+ 
++/* Seconds to catch up on in one pass, more is a suspend or a stopped process. */
++#define	MAX_TICKS	10
++
+ /*
+  * Returns -1 if the client went away, or did not read the whole reply
+  * before the deadline.
+@@ -213,15 +219,15 @@ int main(int argc, char *argv[])
+ #ifndef WIN32
+     uid_t uid;
+     struct timeval timeout;
+-    struct timeval un_timeout;
+     int fork = 1;
+ #endif // WIN32
+     int op = 0;
+     char *theOpts = "i:d:fshl:o";
+     int socket_width = 0;
+-    time_t current_time = 0;
+-    time_t last_check = 0;
+     int result = 0;
++    int ticks = 0;
++    int i = 0;
++    struct timespec now, next_tick;
+     struct lldp_port *lldp_port = NULL;
+ 
+ #ifdef BUILD_SERVICE
+@@ -347,8 +353,6 @@ int main(int argc, char *argv[])
+     /* Needed for select() */
+     fd_set readfds;
+ 
+-    fd_set unixfds;
+-
+     // get uid of user executing program. 
+     uid = getuid();
+ 
+@@ -396,23 +400,31 @@ int main(int argc, char *argv[])
+        debug_printf(DEBUG_NORMAL, "Unable to daemonize (%m) at: %s():%d\n",
+ 		    __FUNCTION__, __LINE__);
+    }
++#ifdef __sun
++   if (priv_set(PRIV_OFF, PRIV_ALLSETS, PRIV_PROC_EXEC, PRIV_PROC_FORK,
++     NULL) != 0) {
++     debug_printf(DEBUG_NORMAL, "Unable to drop privileges: %s\n",
++		  strerror(errno));
++     exit(1);
++   }
++#endif
+ #endif // WIN32
+ 
++    (void) clock_gettime(CLOCK_MONOTONIC, &next_tick);
++
+     while(1) {
+ 
+ 
+ 
+ #ifndef WIN32
+-      /* Set up the neighbor client domain socket */
+-      if(neighbor_local_sd > 0) {
+-	FD_ZERO(&unixfds);	
+-	FD_SET(neighbor_local_sd, &unixfds);
+-      } else {
+-	debug_printf(DEBUG_NORMAL, "Couldn't initialize the socket (%d)\n", neighbor_local_sd);
+-      }
+-
+         /* Set up select() */
+         FD_ZERO(&readfds);
++        socket_width = 0;
++
++        if(neighbor_local_sd >= 0) {
++            FD_SET(neighbor_local_sd, &readfds);
++            socket_width = neighbor_local_sd;
++        }
+ #endif // WIN32
+ 
+         lldp_port = lldp_ports;
+@@ -438,15 +450,35 @@ int main(int argc, char *argv[])
+ 
+         }
+ 
+-        time(&current_time);
+-
+ #ifndef WIN32
+-        // Will be used to tell select how long to wait for...
+-        timeout.tv_sec = 1;
++        /*
++         * The timers count seconds, so they follow the clock.  Frames and slow
++         * clients must not stop them.
++         */
++        (void) clock_gettime(CLOCK_MONOTONIC, &now);
++        timeout.tv_sec = 0;
+         timeout.tv_usec = 0;
++        if(now.tv_sec < next_tick.tv_sec ||
++           (now.tv_sec == next_tick.tv_sec && now.tv_nsec < next_tick.tv_nsec)) {
++            long usec = (next_tick.tv_sec - now.tv_sec) * 1000000L +
++              (next_tick.tv_nsec - now.tv_nsec) / 1000 + 1;
++
++            timeout.tv_sec = usec / 1000000;
++            timeout.tv_usec = usec % 1000000;
++        }
+ 
+-        // Timeout after 1 second if nothing is ready
+         result = select(socket_width+1, &readfds, NULL, NULL, &timeout);
++
++        (void) clock_gettime(CLOCK_MONOTONIC, &now);
++        for(ticks = 0; ticks < MAX_TICKS &&
++          (now.tv_sec > next_tick.tv_sec ||
++          (now.tv_sec == next_tick.tv_sec && now.tv_nsec >= next_tick.tv_nsec));
++          ticks++)
++            next_tick.tv_sec++;
++        if(ticks == MAX_TICKS) {
++            next_tick = now;
++            next_tick.tv_sec++;
++        }
+ #endif // WIN32
+ 
+         // Everything is cool... process the sockets
+@@ -459,6 +491,16 @@ int main(int argc, char *argv[])
+                 continue;
+             }
+ 
++            /* Before the frame, which can refresh a neighbor. */
++            for(i = 0; i < ticks; i++) {
++                lldp_port->tick = 1;
++
++                txStatemachineRun(lldp_port);
++                rxStatemachineRun(lldp_port);
++
++                lldp_port->tick = 0;
++            }
++
+ #ifndef WIN32
+             if(result > 0) {
+                 if(FD_ISSET(lldp_port->socket, &readfds)) {
+@@ -485,21 +527,20 @@ int main(int argc, char *argv[])
+ 
+             }
+ #endif // WIN32
+-            if((result == 0) || (current_time > last_check)) {
+-                lldp_port->tick = 1;
+-
+-                txStatemachineRun(lldp_port); 
+-                rxStatemachineRun(lldp_port);
++            if(result < 0) {
++                if(errno != EINTR) {
++                    debug_printf(DEBUG_NORMAL, "[ERROR] %s\n", strerror(errno));
++                }
++            }
+ 
+-#ifndef WIN32
+-		// Will be used to tell select how long to wait for...
+-		un_timeout.tv_sec  = 0;
+-		un_timeout.tv_usec = 2;
++            lldp_port = lldp_port->next;
+ 
+-		result = select(neighbor_local_sd+1, &unixfds, NULL, NULL, &un_timeout);
++        }
+ 
+-		if(result > 0) {
+-		  if(FD_ISSET(neighbor_local_sd, &unixfds)) {
++#ifndef WIN32
++	/* One client in each pass, a slow one takes seconds. */
++	if(result > 0 && neighbor_local_sd >= 0 &&
++	   FD_ISSET(neighbor_local_sd, &readfds)) {
+ 		    debug_printf(DEBUG_NORMAL, "Got a request on the unix domain socket!\n");
+ 
+ 		    socklen_t addrlen = sizeof(remote);
+@@ -529,44 +570,14 @@ int main(int argc, char *argv[])
+ 
+ 		      close(neighbor_remote_sd);
+ 		    }
+-		  }
+-
+-		}
++	}
+ #endif // WIN32
+-
+-                lldp_port->tick = 0;
+-            }
+-
+-            if(result < 0) {
+-                if(errno != EINTR) {
+-                    debug_printf(DEBUG_NORMAL, "[ERROR] %s\n", strerror(errno));
+-                }
+-            }
+-
+-            lldp_port = lldp_port->next;
+-
+-        }
+-
+-        time(&last_check);     
+     }
+ 
+     return 0;
+ }
+ 
+ 
+-/***************************************
+- *
+- * Trap a segfault, and exit cleanly.
+- *
+- ***************************************/
+-void handle_segfault()
+-{
+-    fprintf(stderr, "[FATAL] SIGSEGV  (Segmentation Fault)!\n");
+-
+-    fflush(stderr); fflush(stdout);
+-    exit(-1);
+-}
+-
+ /***************************************
+  *
+  * Trap a HUP, and read location config file new.
+@@ -868,7 +879,6 @@ int initializeLLDP()
+ 	signal(SIGTERM, cleanupLLDP);
+ 	signal(SIGINT, cleanupLLDP);
+ 	signal(SIGQUIT, cleanupLLDP);
+-	signal(SIGSEGV, handle_segfault);
+ 	signal(SIGHUP, handle_hup);
+ 	signal(SIGPIPE, SIG_IGN);
+ #endif // WIN32
+diff --git a/src/lldp_neighbor.c b/src/lldp_neighbor.c
+index 556639b..fd5c72c 100644
+--- a/src/lldp_neighbor.c
++++ b/src/lldp_neighbor.c
+@@ -95,6 +95,50 @@ int get_sys_fqdn() {
+ #endif // WIN32
+ }
+ 
++/*
++ * Neighbors choose these strings and an administrator reads them on a
++ * terminal.  Control characters other than tab and newline are replaced, and
++ * so are bytes that are not UTF-8, because some terminals act on them.
++ */
++static void sanitize_report_string(char *str) {
++  unsigned char *c = (unsigned char *)str;
++  int len, i;
++
++  while (*c != '\0') {
++    if (*c < 0x80) {
++      if ((*c < 0x20 && *c != '\t' && *c != '\n') || *c == 0x7f)
++	*c = '?';
++      c++;
++      continue;
++    }
++
++    len = 0;
++    if (*c >= 0xc2 && *c <= 0xdf)
++      len = 2;
++    else if (*c >= 0xe0 && *c <= 0xef)
++      len = 3;
++    else if (*c >= 0xf0 && *c <= 0xf4)
++      len = 4;
++
++    for (i = 1; i < len; i++) {
++      if ((c[i] & 0xc0) != 0x80)
++	len = 0;
++    }
++
++    /* Overlong forms, surrogates and values above U+10FFFF */
++    if ((*c == 0xe0 && c[1] < 0xa0) || (*c == 0xed && c[1] > 0x9f) ||
++      (*c == 0xf0 && c[1] < 0x90) || (*c == 0xf4 && c[1] > 0x8f))
++      len = 0;
++
++    /* U+0080 to U+009F are control characters too. */
++    if (len == 0 || (c[0] == 0xc2 && c[1] < 0xa0)) {
++      *c++ = '?';
++      continue;
++    }
++    c += len;
++  }
++}
++
+ /*
+  * The report has no fixed size limit.  It grows with the number of neighbors
+  * and with the TLVs that they send, thus it is written to a memory stream and
+@@ -154,6 +198,7 @@ char *lldp_neighbor_information(struct lldp_port *lldp_ports) {
+ 	tlv_subtype = decode_tlv_subtype(tlv_list->tlv);
+ 
+ 	if (tlv_subtype != NULL) {
++	  sanitize_report_string(tlv_subtype);
+ 	  (void) fprintf(fp, "\t%s\n", tlv_subtype);
+ 	  free(tlv_subtype);
+ 	  tlv_subtype = NULL;
+diff --git a/src/lldp_port.h b/src/lldp_port.h
+index e3fc84f..d3dc60a 100644
+--- a/src/lldp_port.h
++++ b/src/lldp_port.h
+@@ -154,7 +154,7 @@ struct lldp_port {
+ struct lldp_msap {
+   struct lldp_msap *next;
+   uint8_t *id;
+-  uint8_t length;
++  uint16_t length;
+   struct lldp_tlv_list *tlv_list;
+   
+   // XXX Revisit this
+diff --git a/src/msap.c b/src/msap.c
+index 03f05ac..4664142 100644
+--- a/src/msap.c
++++ b/src/msap.c
+@@ -19,6 +19,9 @@ Authors: Terry Simons (terry.simons@gmail.com)
+ #include "tlv/tlv_common.h"
+ #include "lldp_debug.h"
+ 
++/* Neighbors to remember on each port.  New ones are ignored when it is full. */
++#define MAX_NEIGHBORS 128
++
+ struct lldp_msap *create_msap(struct lldp_tlv *tlv1, struct lldp_tlv *tlv2) {
+ 	return NULL;
+ }
+@@ -42,6 +45,7 @@ void iterate_msap_cache(struct lldp_msap *msap_cache){
+ void update_msap_cache(struct lldp_port *lldp_port, struct lldp_msap* msap_cache) {
+   struct lldp_msap *old_cache = lldp_port->msap_cache;
+   struct lldp_msap *new_cache = msap_cache;
++  int neighbor_count = 0;
+ 
+   while(old_cache != NULL) {
+ 
+@@ -78,12 +82,21 @@ void update_msap_cache(struct lldp_port *lldp_port, struct lldp_msap* msap_cache
+     }
+ 
+     debug_printf(DEBUG_MSAP, "Checking next MSAP entry...\n");
+-    
++
++    neighbor_count++;
+     old_cache = old_cache->next;
+   }
+ 
+   debug_printf(DEBUG_MSAP, "MSAP Cache Miss on %s\n", lldp_port->if_name);
+ 
++  if(neighbor_count >= MAX_NEIGHBORS) {
++    debug_printf(DEBUG_NORMAL, "[ERROR] Too many neighbors on %s\n", lldp_port->if_name);
++    destroy_tlv_list(&new_cache->tlv_list);
++    free(new_cache->id);
++    free(new_cache);
++    return;
++  }
++
+   new_cache->next = lldp_port->msap_cache;
+   lldp_port->msap_cache = new_cache;
+ 
+diff --git a/src/platform/framehandlers/dlpi/lldp_dlpi_framer.c b/src/platform/framehandlers/dlpi/lldp_dlpi_framer.c
+index 071f00b..f65a23c 100644
+--- a/src/platform/framehandlers/dlpi/lldp_dlpi_framer.c
++++ b/src/platform/framehandlers/dlpi/lldp_dlpi_framer.c
+@@ -16,7 +16,8 @@ lldp_read(struct lldp_port *lpp)
+ 	size_t msglen = lpp->mtu;
+ 
+ 	if (dlpi_recv((dlpi_handle_t)lpp->lp_private, saddr, &saddrlen,
+-	    lpp->rx.frame, &msglen, -1, NULL) != DLPI_SUCCESS) {
++	    lpp->rx.frame, &msglen, 0, NULL) != DLPI_SUCCESS) {
++		lpp->rx.recvsize = 0;
+ 		return (-1);
+ 	}
+ 
+diff --git a/src/rx_sm.c b/src/rx_sm.c
+index 8d0a88a..3b447cb 100644
+--- a/src/rx_sm.c
++++ b/src/rx_sm.c
+@@ -78,6 +78,8 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+     uint32_t msap_length       = 0;
+     uint8_t have_msap          = 0;
+     uint8_t have_ttl           = 0;
++    uint8_t discard            = 0;
++    uint8_t tlv_valid          = 1;
+     struct lldp_tlv *msap_tlv1 = NULL;
+     struct lldp_tlv *msap_tlv2 = NULL;
+     struct lldp_tlv *msap_ttl_tlv = NULL;
+@@ -153,10 +155,11 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 
+     do {
+         num_tlvs++;
++        tlv_valid = 1;
+ 
+         debug_printf(DEBUG_TLV, "Processing TLV #: %d\n", num_tlvs);
+ 
+-        if(tlv_offset > lldp_port->rx.recvsize) {
++        if(sizeof(struct eth_hdr) + tlv_offset + sizeof(*tlv_hdr) > lldp_port->rx.recvsize) {
+             debug_printf(DEBUG_NORMAL, "[ERROR] Offset is larger than received frame!");
+ 
+             badFrame++;
+@@ -180,7 +183,16 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+                 lldp_port->rx.statistics.statsFramesDiscardedTotal++;
+                 lldp_port->rx.statistics.statsFramesInErrorsTotal++;
+                 badFrame++;
++                discard = 1;
++                break;
+             }
++        } else if(tlv_type >= CHASSIS_ID_TLV && tlv_type <= TIME_TO_LIVE_TLV) {
++            debug_printf(DEBUG_NORMAL, "[ERROR] TLV number %d repeats mandatory tlv_type %d\n", num_tlvs, tlv_type);
++            lldp_port->rx.statistics.statsFramesDiscardedTotal++;
++            lldp_port->rx.statistics.statsFramesInErrorsTotal++;
++            badFrame++;
++            discard = 1;
++            break;
+         }
+ 
+         debug_printf(DEBUG_EXCESSIVE, "TLV type: %d (%s)  Length: %d\n", tlv_type, tlv_typetoname(tlv_type), tlv_length);
+@@ -244,15 +256,36 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 
+             if(validate_tlv[tlv_type](tlv) != XVALIDTLV) {
+                 badFrame++;
++                tlv_valid = 0;
+             }
+         } else {
+ 	  // NOTE: Any organizationally specific TLVs should get processed through validate_generic_tlv
+             debug_printf(DEBUG_EXCESSIVE, "Didn't find specific validator for TLV type %d.  Using validate_generic_tlv.\n", tlv_type);
+             if(validate_generic_tlv(tlv) != XVALIDTLV) {
+                 badFrame++;
++                tlv_valid = 0;
+             }
+         }
+ 
++	/*
++	 * 802.1AB 10.3.2: a bad mandatory TLV discards the frame, a bad optional
++	 * TLV is skipped.
++	 */
++	if(!tlv_valid) {
++	  destroy_tlv(&tlv);
++
++	  if(num_tlvs <= 3) {
++	    lldp_port->rx.statistics.statsFramesDiscardedTotal++;
++	    lldp_port->rx.statistics.statsFramesInErrorsTotal++;
++	    discard = 1;
++	    break;
++	  }
++
++	  lldp_port->rx.statistics.statsTLVsDiscardedTotal++;
++	  tlv_offset += sizeof(*tlv_hdr) + tlv_length;
++	  continue;
++	}
++
+ 	cached_tlv = initialize_tlv();
+ 
+ 	if(tlvcpy(cached_tlv, tlv) != 0) {
+@@ -324,7 +357,7 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 		&& (tlv->info_string[2] == 0xBB))
+ 	      {
+ 		//debug_printf (DEBUG_NORMAL, "TIA found\n");
+-		if (tlv->info_string[3] == 3)
++		if (tlv->info_string[3] == 3 && tlv->length > 4)
+ 		  {
+ 		    
+ 		    debug_printf (DEBUG_NORMAL,
+@@ -341,7 +374,7 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 			debug_printf (DEBUG_NORMAL, "Coordinate-based LCI\n",
+ 				      tlv->length);
+ 			//encoded location starts at 5
+-			for (i = 5; i < 16 + 5; i++)
++			for (i = 5; i < 16 + 5 && i < tlv->length; i++)
+ 			  {
+ 			    debug_printf (DEBUG_NORMAL, "%02x",
+ 					  tlv->info_string[i]);
+@@ -349,7 +382,9 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 			debug_printf (DEBUG_NORMAL, "\n");
+ 			break;		      
+ 			  case 2:
+-			    
++			    if (tlv->length < 9)
++			      break;
++
+ 			    i = 9;//start of first CA
+ 			    j = 0;
+ 			    lcilength = tlv->info_string[5];
+@@ -362,7 +397,7 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 					  tlv->info_string[7], tlv->info_string[8]);
+ 			    
+ 			    //lcilength counts from 'what' element, which is on position 6
+-			    while (i < 6 + lcilength)
++			    while (i < 6 + lcilength && i + 1 < tlv->length)
+ 			      {				
+ 				catype = tlv->info_string[i];
+ 				i++;
+@@ -371,7 +406,7 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 				debug_printf (DEBUG_NORMAL,
+ 					      "CA-Type %i, CALength %i = ", catype,
+ 					      calength);
+-				for (j = i; j < i + calength; j++)
++				for (j = i; j < i + calength && j < tlv->length; j++)
+ 				  debug_printf (DEBUG_NORMAL, "%c",
+ 						tlv->info_string[j]);
+ 				//i++;
+@@ -387,6 +422,7 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+ 			  {
+ 			    debug_printf (DEBUG_NORMAL,
+ 					  "[ERROR] ELIN length is wrong!\n");
++			    break;
+ 			  }
+ 			
+ 			elin = calloc (1, sizeof (char) * (tlv->length - 5 + 1));
+@@ -426,7 +462,7 @@ int rxProcessFrame(struct lldp_port *lldp_port) {
+      * has the TTL of the previous frame, maybe from another neighbor.
+      * 802.1AB makes the TTL TLV mandatory: discard such a frame.
+      */
+-    if(have_msap && have_ttl)
++    if(have_msap && have_ttl && !discard)
+       {
+ #ifndef WIN32
+         #warning We need to verify whether this is actually the case.
+@@ -743,7 +779,9 @@ void rxStatemachineRun(struct lldp_port *lldp_port)
+ 	debug_printf(DEBUG_NORMAL, "[ERROR] The RX State Machine is broken!\n");      
+     };
+ 
+-    rx_do_update_timers(lldp_port);
++    /* This also runs for each frame, but the timers count seconds. */
++    if(lldp_port->tick)
++      rx_do_update_timers(lldp_port);
+ }
+ 
+ void rx_decrement_timer(uint16_t *timer) {
+@@ -754,6 +792,7 @@ void rx_decrement_timer(uint16_t *timer) {
+ 
+ void rx_do_update_timers(struct lldp_port *lldp_port) {
+   struct lldp_msap *msap_cache = lldp_port->msap_cache;
++  uint8_t aged = FALSE;
+ 
+   debug_printf(DEBUG_NORMAL, "Decrementing RX Timers\n");
+ 
+@@ -772,11 +811,18 @@ void rx_do_update_timers(struct lldp_port *lldp_port) {
+     // is much more efficient than traversing the entire cache every state machine loop looking for an 
+     // expired MSAP... 
+     if(msap_cache->rxInfoTTL <= 0)
+-      lldp_port->rx.rxInfoAge = TRUE;
++      aged = TRUE;
+ 
+     msap_cache = msap_cache->next;
+   }
+ 
++  /*
++   * Not left to the DELETE_INFO state, which a port that keeps receiving
++   * frames does not reach.
++   */
++  if(aged)
++    mibDeleteObjects(lldp_port);
++
+   rx_decrement_timer(&lldp_port->rx.timers.tooManyNeighborsTimer);
+ 
+   rx_display_timers(lldp_port);
+diff --git a/src/tlv/tlv.c b/src/tlv/tlv.c
+index 17dba43..4e2a565 100644
+--- a/src/tlv/tlv.c
++++ b/src/tlv/tlv.c
+@@ -88,7 +88,7 @@ char *decode_tlv_subtype(struct lldp_tlv *tlv)
+                         }break;
+                     case CHASSIS_ID_NETWORK_ADDRESS:
+                         {
+-			  char *network_address = decode_network_address(chassis_id);
++			  char *network_address = decode_network_address(chassis_id, tlv->length - 1);
+ 
+ 			  strncat(result, "\tNetwork Address - ", 2048);
+ 
+@@ -151,7 +151,7 @@ char *decode_tlv_subtype(struct lldp_tlv *tlv)
+                         }break;
+                     case PORT_ID_NETWORK_ADDRESS:
+                         {
+-			  char *network_address = decode_network_address(port_id);
++			  char *network_address = decode_network_address(port_id, tlv->length - 1);
+ 			  strncat(result, "\tNetwork Address - ", 2048);
+ 
+ 			  strncat(result, network_address, 2048);
+@@ -402,7 +402,7 @@ char *decode_iana_address_family(uint8_t family) {
+     }
+ }
+ 
+-char *decode_network_address(uint8_t *network_address) {
++char *decode_network_address(uint8_t *network_address, int length) {
+   char *result         = NULL;
+   uint8_t addr_len     = 0;
+   uint8_t subtype      = 0;
+@@ -413,6 +413,10 @@ char *decode_network_address(uint8_t *network_address) {
+   if(network_address == NULL)
+     return NULL;
+ 
++  /* The length octet counts the address family octet and the address. */
++  if(length < 2 || network_address[0] < 1 || network_address[0] > length - 1)
++    return strdup("Invalid address");
++
+   addr_len    = network_address[0];
+   subtype     = network_address[1];
+   addr        = &network_address[2];
+@@ -457,13 +461,22 @@ char *decode_management_address(struct lldp_tlv *tlv){
+   uint8_t addr_len            = tlv->info_string[0];
+   //uint8_t subtype             = tlv->info_string[1];
+   //uint8_t *addr               = &tlv->info_string[2];
+-  uint8_t interface_subtype   = tlv->info_string[addr_len + 1];
++  uint8_t interface_subtype   = 0;
+   char *if_subtype_name       = NULL;
+-  uint32_t *interface_number  = (uint32_t *)&tlv->info_string[addr_len + 2];
+-  uint8_t oid_length          = tlv->info_string[addr_len + 6];
++  uint32_t interface_number   = 0;
++  uint8_t oid_length          = 0;
+   char *oid_string            = NULL;
+   char *addr_buf              = NULL;
+-  char *result = calloc(1, 2048);
++  char *result                = NULL;
++
++  /* Address, interface subtype, interface number and OID length. */
++  if(addr_len + 7 > tlv->length)
++    return NULL;
++
++  interface_subtype = tlv->info_string[addr_len + 1];
++  memcpy(&interface_number, &tlv->info_string[addr_len + 2], sizeof(interface_number));
++  oid_length = tlv->info_string[addr_len + 6];
++  result = calloc(1, 2048);
+ 
+   if(oid_length == 0) {
+     oid_string = strdup("Standard LLDP MIB");
+@@ -473,12 +486,12 @@ char *decode_management_address(struct lldp_tlv *tlv){
+ 
+   if_subtype_name = interface_subtype_name(interface_subtype);
+ 
+-  addr_buf = decode_network_address(&tlv->info_string[0]);
++  addr_buf = decode_network_address(&tlv->info_string[0], addr_len + 1);
+ 
+   sprintf(result, "%s (%s - %d) (OID: %s)", 
+ 	  addr_buf,
+ 	  if_subtype_name,
+-	  (*interface_number),
++	  interface_number,
+ 	  oid_string
+ 	  );
+ 
+diff --git a/src/tlv/tlv.h b/src/tlv/tlv.h
+index 5ee5002..4cdd44e 100644
+--- a/src/tlv/tlv.h
++++ b/src/tlv/tlv.h
+@@ -171,7 +171,7 @@ extern uint8_t (*validate_tlv[])(struct lldp_tlv *tlv);
+ 
+ char *decode_organizationally_specific_tlv(struct lldp_tlv *tlv);
+ 
+-char *decode_network_address(uint8_t *network_address);
++char *decode_network_address(uint8_t *network_address, int length);
+ char *decode_tlv_subtype(struct lldp_tlv *tlv);
+ void decode_oui_tlv(struct lldp_tlv *tlv);
+ char *decode_tlv_system_capabilities( uint16_t system_capabilities, uint16_t enabled_capabilities);
