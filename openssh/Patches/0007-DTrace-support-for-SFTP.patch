@@ -85,7 +85,7 @@ index 858235592..eae9f1cd8 100644
  install-sysconf:
  	$(MKDIR_P) $(DESTDIR)$(sysconfdir)
 diff --git a/sftp-server.c b/sftp-server.c
-index f87fc5825..47e28e7c1 100644
+index 563985c0f..97e16629c 100644
 --- a/sftp-server.c
 +++ b/sftp-server.c
 @@ -48,6 +48,9 @@
@@ -106,7 +106,7 @@ index f87fc5825..47e28e7c1 100644
  
  	if ((r = get_handle(iqueue, &handle)) != 0 ||
  	    (r = sshbuf_get_u64(iqueue, &off)) != 0 ||
-@@ -824,7 +828,16 @@ process_read(uint32_t id)
+@@ -910,7 +914,16 @@ process_read(uint32_t id)
  	if (len == 0) {
  		/* weird, but not strictly disallowed */
  		ret = 0;
@@ -122,8 +122,8 @@ index f87fc5825..47e28e7c1 100644
 +	}
 +	if (ret == -1) {
  		status = errno_to_portable(errno);
- 		error_f("read \"%.100s\": %s", handle_to_name(handle),
- 		    strerror(errno));
+ 		noisylog_f(SYSLOG_LEVEL_ERROR, "read \"%.100s\": %s",
+ 		    handle_to_name(handle), strerror(errno));
 @@ -849,14 +862,16 @@ process_write(uint32_t id)
  	size_t len;
  	int r, handle, fd, ret, status;
@@ -142,8 +142,8 @@ index f87fc5825..47e28e7c1 100644
  	fd = handle_to_fd(handle);
  
  	if (fd < 0)
-@@ -869,7 +884,13 @@ process_write(uint32_t id)
- 			    strerror(errno));
+@@ -955,7 +970,13 @@ process_write(uint32_t id)
+ 			    handle_to_name(handle), strerror(errno));
  		} else {
  /* XXX ATOMICIO ? */
 +#ifdef DTRACE_SFTP
@@ -155,7 +155,7 @@ index f87fc5825..47e28e7c1 100644
 +#endif
  			if (ret == -1) {
  				status = errno_to_portable(errno);
- 				error_f("write \"%.100s\": %s",
+ 				noisylog_f(SYSLOG_LEVEL_ERROR,
 diff --git a/sftp64.d b/sftp64.d
 new file mode 100644
 index 000000000..8305d0af9

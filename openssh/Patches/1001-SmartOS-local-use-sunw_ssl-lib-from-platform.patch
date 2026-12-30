@@ -8,9 +8,9 @@ Subject: [PATCH] SmartOS local: use sunw_ssl lib from platform
  cipher-chachapoly.c                  |  4 +-
  configure.ac                         | 65 +++++++++++++++-------------
  digest-openssl.c                     |  6 +--
- openbsd-compat/libressl-api-compat.c | 16 +++----
+ openbsd-compat/libressl-api-compat.c | 20 ++++-----
  openbsd-compat/openssl-compat.h      | 10 ++---
- 6 files changed, 55 insertions(+), 50 deletions(-)
+ 6 files changed, 57 insertions(+), 52 deletions(-)
 
 diff --git a/cipher-chachapoly-libcrypto.c b/cipher-chachapoly-libcrypto.c
 index 73214e6a7..577323a69 100644
@@ -193,33 +193,37 @@ index e073a807b..c0bf66d68 100644
  #endif
  
 diff --git a/openbsd-compat/libressl-api-compat.c b/openbsd-compat/libressl-api-compat.c
-index 59be17397..543e11f85 100644
+index 2381df57a..d96050c68 100644
 --- a/openbsd-compat/libressl-api-compat.c
 +++ b/openbsd-compat/libressl-api-compat.c
-@@ -25,7 +25,7 @@
+@@ -25,8 +25,8 @@
  
  #include <openssl/evp.h>
  
 -#ifndef HAVE_EVP_CIPHER_CTX_GET_IV
+-# ifndef HAVE_EVP_CIPHER_CTX_GET_UPDATED_IV
 +#ifndef HAVE_SUNW_EVP_CIPHER_CTX_GET_IV
++# ifndef HAVE_SUNW_EVP_CIPHER_CTX_GET_UPDATED_IV
  int
  EVP_CIPHER_CTX_get_iv(const EVP_CIPHER_CTX *ctx, unsigned char *iv, size_t len)
  {
-@@ -44,17 +44,17 @@ EVP_CIPHER_CTX_get_iv(const EVP_CIPHER_CTX *ctx, unsigned char *iv, size_t len)
+@@ -45,18 +45,18 @@ EVP_CIPHER_CTX_get_iv(const EVP_CIPHER_CTX *ctx, unsigned char *iv, size_t len)
  	if (len != 0) {
  		if (iv == NULL)
  			return 0;
--# ifdef HAVE_EVP_CIPHER_CTX_IV
-+# ifdef HAVE_SUNW_EVP_CIPHER_CTX_IV
+-#  ifdef HAVE_EVP_CIPHER_CTX_IV
++#  ifdef HAVE_SUNW_EVP_CIPHER_CTX_IV
  		memcpy(iv, EVP_CIPHER_CTX_iv(ctx), len);
- # else
+ #  else
  		memcpy(iv, ctx->iv, len);
--# endif /* HAVE_EVP_CIPHER_CTX_IV */
-+# endif /* HAVE_SUNW_EVP_CIPHER_CTX_IV */
+-#  endif /* HAVE_EVP_CIPHER_CTX_IV */
++#  endif /* HAVE_SUNW_EVP_CIPHER_CTX_IV */
  	}
  	return 1;
  }
+-# endif /* HAVE_EVP_CIPHER_CTX_GET_UPDATED_IV */
 -#endif /* HAVE_EVP_CIPHER_CTX_GET_IV */
++# endif /* HAVE_SUNW_EVP_CIPHER_CTX_GET_UPDATED_IV */
 +#endif /* HAVE_SUNW_EVP_CIPHER_CTX_GET_IV */
  
 -#ifndef HAVE_EVP_CIPHER_CTX_SET_IV

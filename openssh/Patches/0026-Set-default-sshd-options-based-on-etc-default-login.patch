@@ -10,12 +10,12 @@ Subject: [PATCH 23/32] Set default sshd options based on /etc/default/login
  3 files changed, 78 insertions(+), 2 deletions(-)
 
 diff --git a/pathnames.h b/pathnames.h
-index ab914f7c5..6edc6b599 100644
+index 52960f4fe..d019735ed 100644
 --- a/pathnames.h
 +++ b/pathnames.h
-@@ -46,6 +46,7 @@
- #define _PATH_HOST_ED25519_KEY_FILE	SSHKEYDIR "/ssh_host_ed25519_key"
+@@ -47,6 +47,7 @@
  #define _PATH_HOST_MLDSA44_ED25519_KEY_FILE SSHKEYDIR "/ssh_host_mldsa44_ed25519_key"
+ #define _PATH_HOST_MLDSA87_P384_KEY_FILE SSHKEYDIR "/ssh_host_mldsa87_p384_key"
  #define _PATH_DH_MODULI			SSHKEYDIR "/moduli"
 +#define	_PATH_DEFAULT_LOGIN		ETCDIR "/default/login"
  /* Backwards compatibility */

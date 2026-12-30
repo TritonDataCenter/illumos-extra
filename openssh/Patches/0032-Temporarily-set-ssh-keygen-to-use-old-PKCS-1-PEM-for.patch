@@ -12,8 +12,8 @@ we are generating a key with a passphrase, we will default
 to the new format, otherwise old.
 ---
  ssh-keygen.1 | 23 +++++++++++++++--------
- ssh-keygen.c | 36 ++++++++++++++++++++++++++++++------
- 2 files changed, 45 insertions(+), 14 deletions(-)
+ ssh-keygen.c | 38 +++++++++++++++++++++++++++++++-------
+ 2 files changed, 46 insertions(+), 15 deletions(-)
 
 diff --git a/ssh-keygen.1 b/ssh-keygen.1
 index d4da3844c..dbecf9d25 100644
@@ -73,7 +73,7 @@ index d4da3844c..dbecf9d25 100644
  Provides the (old) passphrase.
  .It Fl p
 diff --git a/ssh-keygen.c b/ssh-keygen.c
-index 16c2914f8..ed017a26b 100644
+index 6c0cb76a3..b93d31daf 100644
 --- a/ssh-keygen.c
 +++ b/ssh-keygen.c
 @@ -156,7 +156,8 @@ static char *pkcs11provider = NULL;
@@ -113,19 +113,21 @@ index 16c2914f8..ed017a26b 100644
  	/* Save the file using the new passphrase. */
  	if ((r = sshkey_save_private(private, identity_file, passphrase1,
  	    comment, private_key_format, openssh_format_cipher, rounds)) != 0) {
-@@ -1585,6 +1594,12 @@ do_change_comment(struct passwd *pw, const char *identity_comment)
+@@ -1666,7 +1675,13 @@ do_change_comment(struct passwd *pw, const char *identity_comment)
  		}
  	}
  
+-	if (private->type != KEY_ED25519 &&
 +	/* SmartOS - ed25519 keys use SSHKEY_PRIVATE_OPENSSH by default. */
 +	if ((strlen(passphrase) > 0 || private->type == KEY_ED25519) &&
 +	    use_new_format == -1) {
 +		private_key_format = SSHKEY_PRIVATE_OPENSSH;
 +	}
 +
- 	if (private->type != KEY_ED25519 &&
++	if ((private->type == KEY_RSA || private->type == KEY_ECDSA) &&
  	    private_key_format != SSHKEY_PRIVATE_OPENSSH) {
  		error("Comments are only supported for keys stored in "
+ 		    "the new format (-o).");
 @@ -3240,8 +3255,10 @@ do_download_sk(const char *skprovider, const char *device)
  		/* Save the key with the application string as the comment */
  		if (pass == NULL)

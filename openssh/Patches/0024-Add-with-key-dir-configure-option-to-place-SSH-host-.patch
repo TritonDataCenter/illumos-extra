@@ -5,13 +5,13 @@ Subject: [PATCH 21/32] Add --with-key-dir configure option to place SSH host
  keys
 
 ---
- Makefile.in  | 10 ++++++----
+ Makefile.in  | 14 ++++++++------
  configure.ac | 17 +++++++++++++++++
- pathnames.h  | 17 ++++++++++++-----
- 3 files changed, 35 insertions(+), 9 deletions(-)
+ pathnames.h  | 19 +++++++++++++------
+ 3 files changed, 38 insertions(+), 12 deletions(-)
 
 diff --git a/Makefile.in b/Makefile.in
-index 9f4226bf2..67f4c2082 100644
+index a109e108f..ff782a245 100644
 --- a/Makefile.in
 +++ b/Makefile.in
 @@ -17,6 +17,7 @@ srcdir=@srcdir@
@@ -22,7 +22,7 @@ index 9f4226bf2..67f4c2082 100644
  
  VPATH=@srcdir@
  SSH_PROGRAM=@bindir@/ssh
-@@ -190,10 +191,10 @@ PATHSUBS	= \
+@@ -195,12 +196,12 @@ PATHSUBS	= \
  	-e 's|/etc/ssh/sshd_config|$(sysconfdir)/sshd_config|g' \
  	-e 's|/usr/libexec|$(libexecdir)|g' \
  	-e 's|/etc/shosts.equiv|$(sysconfdir)/shosts.equiv|g' \
@@ -30,10 +30,14 @@ index 9f4226bf2..67f4c2082 100644
 -	-e 's|/etc/ssh/ssh_host_ecdsa_key|$(sysconfdir)/ssh_host_ecdsa_key|g' \
 -	-e 's|/etc/ssh/ssh_host_rsa_key|$(sysconfdir)/ssh_host_rsa_key|g' \
 -	-e 's|/etc/ssh/ssh_host_ed25519_key|$(sysconfdir)/ssh_host_ed25519_key|g' \
+-	-e 's|/etc/ssh/ssh_host_mldsa44_ed25519_key|$(sysconfdir)/ssh_host_mldsa44_ed25519_key|g' \
+-	-e 's|/etc/ssh/ssh_host_mldsa87_p384_key|$(sysconfdir)/ssh_host_mldsa87_p384_key|g' \
 +	-e 's|/etc/ssh/ssh_host_key|$(keydir)/ssh_host_key|g' \
 +	-e 's|/etc/ssh/ssh_host_ecdsa_key|$(keydir)/ssh_host_ecdsa_key|g' \
 +	-e 's|/etc/ssh/ssh_host_rsa_key|$(keydir)/ssh_host_rsa_key|g' \
 +	-e 's|/etc/ssh/ssh_host_ed25519_key|$(keydir)/ssh_host_ed25519_key|g' \
++	-e 's|/etc/ssh/ssh_host_mldsa44_ed25519_key|$(keydir)/ssh_host_mldsa44_ed25519_key|g' \
++	-e 's|/etc/ssh/ssh_host_mldsa87_p384_key|$(keydir)/ssh_host_mldsa87_p384_key|g' \
  	-e 's|/var/run/sshd.pid|$(piddir)/sshd.pid|g' \
  	-e 's|/etc/moduli|$(sysconfdir)/moduli|g' \
  	-e 's|/etc/ssh/moduli|$(sysconfdir)/moduli|g' \
@@ -87,7 +91,7 @@ index 842b2814b..4c509457f 100644
  echo "                      Manual pages: $F"
  echo "                          PID file: $G"
 diff --git a/pathnames.h b/pathnames.h
-index 8713153dc..ab914f7c5 100644
+index 1dea98a6d..52960f4fe 100644
 --- a/pathnames.h
 +++ b/pathnames.h
 @@ -22,6 +22,10 @@
@@ -101,7 +105,7 @@ index 8713153dc..ab914f7c5 100644
  /*
   * System-wide file containing host keys of known hosts.  This file should be
   * world-readable.
-@@ -36,11 +40,14 @@
+@@ -36,12 +40,15 @@
   */
  #define _PATH_SERVER_CONFIG_FILE	SSHDIR "/sshd_config"
  #define _PATH_HOST_CONFIG_FILE		SSHDIR "/ssh_config"
@@ -109,12 +113,14 @@ index 8713153dc..ab914f7c5 100644
 -#define _PATH_HOST_RSA_KEY_FILE		SSHDIR "/ssh_host_rsa_key"
 -#define _PATH_HOST_ED25519_KEY_FILE	SSHDIR "/ssh_host_ed25519_key"
 -#define _PATH_HOST_MLDSA44_ED25519_KEY_FILE SSHDIR "/ssh_host_mldsa44_ed25519_key"
+-#define _PATH_HOST_MLDSA87_P384_KEY_FILE SSHDIR "/ssh_host_mldsa87_p384_key"
 -#define _PATH_DH_MODULI			SSHDIR "/moduli"
 +#define _PATH_HOST_KEY_FILE		SSHKEYDIR "/ssh_host_key"
 +#define _PATH_HOST_ECDSA_KEY_FILE	SSHKEYDIR "/ssh_host_ecdsa_key"
 +#define _PATH_HOST_RSA_KEY_FILE		SSHKEYDIR "/ssh_host_rsa_key"
 +#define _PATH_HOST_ED25519_KEY_FILE	SSHKEYDIR "/ssh_host_ed25519_key"
 +#define _PATH_HOST_MLDSA44_ED25519_KEY_FILE SSHKEYDIR "/ssh_host_mldsa44_ed25519_key"
++#define _PATH_HOST_MLDSA87_P384_KEY_FILE SSHKEYDIR "/ssh_host_mldsa87_p384_key"
 +#define _PATH_DH_MODULI			SSHKEYDIR "/moduli"
 +/* Backwards compatibility */
 +#define _PATH_DH_PRIMES			SSHDIR "/primes"
