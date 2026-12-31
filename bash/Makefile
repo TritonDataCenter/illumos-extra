@@ -21,10 +21,15 @@
 # Copyright (c) 2012, Joyent Inc.  All rights reserved.
 #
 
-VER =	bash-4.3.30
+BASHVER = 5.3
+VER =	bash-$(BASHVER)
 
 include ../Makefile.defs
 
+BUILD32 =
+BUILD64 = yes
+
+PATCHSTRIP = 0
 PATCHES =	Patches/*
 
 #
@@ -34,3 +39,6 @@ PARALLEL =
 
 include ../Makefile.targ
 include ../Makefile.targ.autoconf
+
+fetch-patches:
+	rsync -avr --exclude=\*.sig rsync://ftp.gnu.org/ftp/bash/bash-$(BASHVER)-patches/ Patches
