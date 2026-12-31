@@ -44,12 +44,6 @@ CHECK_LIBS = \
 	$(VER.64)/libcrypto-smartos.so.$(LIBVER) \
 	$(VER.64)/libssl-smartos.so.$(LIBVER)
 
-#
-# There are races between the building of assembly language sources and
-# the assembly of those files.  Disable parallel build.
-#
-PARALLEL =
-
 CPPFLAGS += \
 	-DSOLARIS_OPENSSL \
 	-DNO_WINDOWS_BRAINDEATH
